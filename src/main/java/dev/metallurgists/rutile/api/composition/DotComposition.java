@@ -26,7 +26,7 @@ public record DotComposition(IComposable one, IComposable two) implements ICompo
 	@Override
 	public LangBuilder getDisplay() {
 		return one.getDisplay()
-			.add(Component.literal(" ⋅ ")) //TODO: maybe find a better dot?
+			.add(Component.literal(" · "))
 			.add(two.getDisplay());
 	}
 	
