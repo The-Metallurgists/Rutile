@@ -208,7 +208,7 @@ publishing {
     }
     repositories {
         maven {
-            name = "krystal-maven"
+            name = "metallurgists-maven"
             url = uri("https://maven.metallurgists.dev/${findProperty("krystalRepository") ?: "releases"}")
             credentials {
                 username = "${findProperty("krystalMavenUser") ?: System.getenv("KRYSTAL_MAVEN_USER")}"
@@ -216,8 +216,8 @@ publishing {
             }
         }
         maven {
-            name = "krystal-snapshot-maven"
-            url = uri("https://krystalsmaven.oreostack.uk/snapshots")
+            name = "metallurgists-snapshot-maven"
+            url = uri("https://maven.metallurgists.dev/snapshots")
             credentials {
                 username = "${findProperty("krystalMavenUser") ?: System.getenv("KRYSTAL_MAVEN_USER")}"
                 password = "${findProperty("krystalMavenToken") ?: System.getenv("KRYSTAL_MAVEN_PASSWORD")}"

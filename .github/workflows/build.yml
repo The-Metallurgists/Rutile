@@ -1,6 +1,13 @@
 name: Build
 
-on: [ push ]
+on:
+  push:
+    branches: ["1.21.1"]
+    paths:
+      - 'src/**'
+      - 'build.gradle.kts'
+      - 'gradle.properties'
+      - 'gradle/**'
 
 jobs:
   build:
@@ -43,7 +50,19 @@ jobs:
           gradle-home-cache-includes: |
             caches
 
+      - name: Bump shared build number
+        id: buildnum
+        env:
+          GH_TOKEN: ${{ secrets.VARS_PAT }}
+        run: |
+          current=${{ vars.BUILD_NUMBER }}
+          next=$((current + 1))
+          gh variable set BUILD_NUMBER --repo ${{ github.repository }} --body "$next"
+          echo "build_number=$next" >> "$GITHUB_OUTPUT"
+
       - name: Build jar
+        env:
+          MOD_BUILD_NUMBER: ${{ steps.buildnum.outputs.build_number }}
         run: ./gradlew build
 
       - name: Find jars
@@ -58,7 +77,7 @@ jobs:
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         if: github.event_name == 'push' && env.DISCORD_WEBHOOK != ''
-        uses: realRobotix/action-discord-notifier@v1.2.0
+        uses: wolfieboy09/action-discord-notifier@latest
         with:
           webhook: ${{ secrets.DISCORD_WEBHOOK }}
           message-title: New commit on branch ${{ steps.get_branch.outputs.branch }}
