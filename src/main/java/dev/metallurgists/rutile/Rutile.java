@@ -4,6 +4,7 @@ import dev.metallurgists.rutile.api.plugin.PluginRegistry;
 import dev.metallurgists.rutile.config.RutileConfig;
 import dev.metallurgists.rutile.datagen.RutileDataGen;
 import dev.metallurgists.rutile.events.CommonEvents;
+import dev.metallurgists.rutile.registry.RutileMaterials;
 import lombok.Getter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
@@ -38,6 +39,7 @@ public class Rutile {
 
         RutileConfig.register(modLoadingContext);
         CommonEvents.init(INSTANCE.modEventBus);
+        RutileMaterials.init();
         PluginRegistry.getInstance().loadPlugins();
 
         modEventBus.addListener(RutileDataGen::gatherDataEvent);
